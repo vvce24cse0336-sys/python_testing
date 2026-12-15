@@ -30,7 +30,7 @@ def home():
             <title>DevOps CI/CD Demo</title>
         </head>
         <body style="font-family: Arial; text-align: center; margin-top: 100px;">
-            <h1>Welcome to My CI/CD Pipeline!</h1>
+            <h1>Welcome to My DevOps CI/CD Pipeline!</h1>
             <h2>Powered by Jenkins, GitHub and Docker</h2>
             <p>My application is running successfully!</p>
             <p>Application Version: {escape(APP_VERSION)}</p>
