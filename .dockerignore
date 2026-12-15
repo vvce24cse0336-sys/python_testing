@@ -1,0 +1,9 @@
+.git
+.venv
+.vscode
+__pycache__
+.pytest_cache
+.ruff_cache
+.coverage
+coverage.xml
+test-results.xml
