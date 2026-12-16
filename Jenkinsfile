@@ -75,22 +75,24 @@ pipeline {
             }
         }
 
-        stage('Trivy Security Scan') {
-            steps {
-                sh '''
-                    echo "Running Trivy vulnerability scan..."
-                    if [ -x "$TRIVY" ]; then
-                        "$TRIVY" image --scanners vuln --severity HIGH,CRITICAL --exit-code 0 --no-progress "$IMAGE_NAME"
-                    elif command -v trivy >/dev/null 2>&1; then
-                        trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 0 --no-progress "$IMAGE_NAME"
-                    else
-                        echo "ERROR: Trivy is not installed. Install it on macOS with: brew install trivy"
-                        exit 1
-                    fi
-                '''
-            }
-        }
+       stage('Trivy Security Scan') {
+    steps {
+        sh '''
+            echo "Running Trivy vulnerability scan..."
 
+            /opt/homebrew/bin/trivy image \
+                --db-repository ghcr.io/aquasecurity/trivy-db:2 \
+                --timeout 15m \
+                --scanners vuln \
+                --severity HIGH,CRITICAL \
+                --exit-code 0 \
+                --no-progress \
+                jenkins-devops-app
+
+            echo "Trivy scan completed!"
+        '''
+    }
+}
         stage('Pipeline Complete') {
             steps {
                 echo 'CI pipeline completed successfully!'
